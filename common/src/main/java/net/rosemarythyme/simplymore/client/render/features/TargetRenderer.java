@@ -13,7 +13,7 @@ public class TargetRenderer {
         stack.push();
         RenderUtils.applySlowRotation(stack, data.target().age);
 
-        float scale = (data.target().getWidth() + 0.5f) * 2f;
+        float scale = (data.target().getWidth() + 0.5f) * 2f * data.scaleMultipler();
         RenderUtils.drawFloorPlane(vertexConsumerProvider, stack, SimplyMore.identifier("textures/entity/planes/target.png"), LightmapTextureManager.MAX_LIGHT_COORDINATE, data.color(), scale);
 
         stack.pop();
@@ -25,7 +25,7 @@ public class TargetRenderer {
         stack.multiply(RotationAxis.NEGATIVE_Y.rotationDegrees(90));
         stack.translate(0, 0.1f, 0);
 
-        float scale = (Math.max(data.target().getWidth(), data.target().getHeight()) + 0.5f) * 2f;
+        float scale = (Math.max(data.target().getWidth(), data.target().getHeight()) + 0.5f) * 2f * data.scaleMultipler();
         RenderUtils.drawVerticalPlane(vertexConsumerProvider, stack, SimplyMore.identifier("textures/entity/planes/target.png"), LightmapTextureManager.MAX_LIGHT_COORDINATE, data.color(), scale);
 
         stack.pop();

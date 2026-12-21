@@ -64,5 +64,9 @@ public class ClientEntityRendererRegistry {
         EntityRendererRegistry.register(EntityRegistry.MOON, MoonEntityRenderer::new);
 
         EntityRendererRegistry.register(EntityRegistry.FLOWER_FIELD, FlowerFieldRenderer::new);
+        EntityRendererRegistry.register(EntityRegistry.GEMSTONE, GemstoneEntityRenderer::new);
+
+        EntityModelLayerRegistry.register(OreChunkModel.LAYER, OreChunkModel::getTexturedModelData);
+        EntityRendererRegistry.register(EntityRegistry.ORE_CHUNK, OreChunkRenderer::new);
     }
 }

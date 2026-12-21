@@ -142,7 +142,7 @@ public class LightbeamEntity extends AbstractVisibleAbilityEntity {
     public void readCustomDataFromNbt(NbtCompound nbt) {
         super.readCustomDataFromNbt(nbt);
 
-        if (nbt.containsUuid("charge")) {
+        if (nbt.contains("charge")) {
             this.dataTracker.set(CHARGE, nbt.getInt("charge"));
         } else {
             this.dataTracker.set(CHARGE, 0);

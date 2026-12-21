@@ -52,6 +52,11 @@ public class ItemComponentRegistry {
                     .codec(Codec.BOOL)
                     .packetCodec(PacketCodecs.BOOL).build());
 
+    public static final RegistrySupplier<ComponentType<Integer>> INCREASE_ENCHANTMENTS = COMPONENT_TYPES.register("enchantment_booster",
+            () -> ComponentType.<Integer>builder()
+                    .codec(Codec.INT)
+                    .packetCodec(PacketCodecs.INTEGER).build());
+
     public static void register() {
         COMPONENT_TYPES.register();
     }

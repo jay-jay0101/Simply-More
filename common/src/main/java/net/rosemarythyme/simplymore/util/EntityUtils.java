@@ -8,6 +8,7 @@ import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.decoration.ArmorStandEntity;
 import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
@@ -27,7 +28,7 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.RaycastContext;
 import net.minecraft.world.World;
-import net.rosemarythyme.simplymore.client.world.ClientActiveAbilityManager;
+import net.rosemarythyme.simplymore.client.util.ClientProxy;
 import net.rosemarythyme.simplymore.entity.AbstractAbilityPlacementEntity;
 import net.rosemarythyme.simplymore.entity.AbstractSpiritualEntity;
 import net.rosemarythyme.simplymore.entity.SpiritualGuardianEntity;
@@ -153,12 +154,8 @@ public class EntityUtils {
     }
 
     public static boolean isStunned(LivingEntity entity) {
-        return isStunned(entity, false);
-    }
-
-    public static boolean isStunned(LivingEntity entity, boolean includeClient) {
         return ActiveAbilityManager.SERVER.isStatue(entity)
-                || (includeClient && ClientActiveAbilityManager.CLIENT.isStatue(entity))
+                || (entity.getWorld().isClient() && ClientProxy.ClientActiveAbilityManager$isStunned(entity))
                 || entity.hasStatusEffect(StatusEffectRegistry.getReference(StatusEffectRegistry.STUN))
                 || entity.hasStatusEffect(StatusEffectRegistry.getReference(StatusEffectRegistry.IMPLICIT_STUN));
     }
@@ -312,5 +309,16 @@ public class EntityUtils {
 
         Vec3d normal = new Vec3d(result.getSide().getUnitVector());
         return velocity.subtract(normal.multiply(2 * velocity.dotProduct(normal))).multiply(strength, 1, strength);
+    }
+
+    public static boolean canCriticalHit(PlayerEntity player) {
+        return player.fallDistance > 0.0F
+                && !player.isOnGround()
+                && !player.isClimbing()
+                && !player.isTouchingWater()
+                && !player.hasStatusEffect(StatusEffects.BLINDNESS)
+                && !player.hasVehicle()
+                && !player.isSprinting()
+                && player.getAttackCooldownProgress(0.5f) > 0.9f;
     }
 }

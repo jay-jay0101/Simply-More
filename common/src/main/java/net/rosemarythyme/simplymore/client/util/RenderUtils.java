@@ -17,6 +17,7 @@ import net.rosemarythyme.simplymore.SimplyMore;
 import net.rosemarythyme.simplymore.client.render.entity.MimicryVisualRenderer;
 import net.rosemarythyme.simplymore.client.world.ClientActiveAbilityManager;
 import net.rosemarythyme.simplymore.entity.MimicryVisualEntity;
+import net.rosemarythyme.simplymore.entity.OreChunkEntity;
 import net.rosemarythyme.simplymore.entity.projectiles.AntimatterParticleEntity;
 import net.rosemarythyme.simplymore.item.components.RotationComponent;
 import net.rosemarythyme.simplymore.item.uniques.DesolateRuinItem;
@@ -31,6 +32,7 @@ import org.joml.Vector2i;
 import org.joml.Vector3f;
 
 import java.util.Optional;
+import java.util.function.Predicate;
 
 public class RenderUtils {
     public record Bound(int x, int y, int width, int height) {
@@ -273,33 +275,43 @@ public class RenderUtils {
         ));
     }
 
-    public record TargetData(int color, Entity target, boolean isHorizontal) {
-        public static TargetData of(int color, boolean isHorizontal, ClientPlayerEntity player, float range, TargetUtils.TargetType type) {
+    public record TargetData(int color, Entity target, boolean isHorizontal, float scaleMultipler) {
+        public static TargetData of(int color, boolean isHorizontal, float scale, ClientPlayerEntity player, float range, TargetUtils.TargetType type) {
             Optional<LivingEntity> target = TargetUtils.findLivingTarget(player, range, type);
             if(target.isEmpty()) return DEFAULT;
 
-            return new TargetData(color, target.get(), isHorizontal);
+            return new TargetData(color, target.get(), isHorizontal, scale);
         }
 
-        public static TargetData ofMatterbane(boolean isHorizontal, ClientPlayerEntity player, float range) {
-            Optional<Entity> target = TargetUtils.findTarget(player, range, entity -> entity instanceof AntimatterParticleEntity && ((AntimatterParticleEntity) entity).canEmpower(player));
+        public static TargetData ofMatterbane(boolean isHorizontal, float scale, ClientPlayerEntity player, float range) {
+            TargetData data = ofPredicate(0x0, isHorizontal, 1f, player, range, (entity) -> entity instanceof AntimatterParticleEntity && ((AntimatterParticleEntity) entity).canEmpower(player));
+
+            if(!(data.target instanceof AntimatterParticleEntity particle)) return DEFAULT;
+
+            return new TargetData(0xFF000000 | particle.getColor(), particle, data.isHorizontal, scale);
+        }
+
+        public static TargetData ofPredicate(int color, boolean isHorizontal, float scale, ClientPlayerEntity player, float range, Predicate<Entity> entityPredicate) {
+            Optional<Entity> target = TargetUtils.findTarget(player, range, entityPredicate);
 
             if(target.isEmpty()) return DEFAULT;
-            if(!(target.get() instanceof AntimatterParticleEntity particle)) return DEFAULT;
-
-            return new TargetData(0xFF000000 | particle.getColor(), particle, isHorizontal);
+            return new TargetData(color, target.get(), isHorizontal, scale);
         }
 
-        public static final TargetData DEFAULT = new TargetData(0x0, null, true);
+        public static final TargetData DEFAULT = new TargetData(0x0, null, true, 1f);
     }
 
     public static TargetData getTarget(ClientPlayerEntity player) {
         if(ClientActiveAbilityManager.CLIENT.isInAbility(player, ActiveAbilityManager.Type.WRAITH)) {
-            return TargetData.of(0xFFFFFFFF, true, player, DesolateRuinItem.SETTINGS.range, TargetUtils.TargetType.ENEMIES);
+            return TargetData.of(0xFFFFFFFF, true, 1f, player, DesolateRuinItem.SETTINGS.range, TargetUtils.TargetType.ENEMIES);
         }
 
         if(player.isHolding(ItemRegistry.MATTERBANE.get()) && !player.getItemCooldownManager().isCoolingDown(ItemRegistry.MATTERBANE.get())) {
-            return TargetData.ofMatterbane(false, player, MatterbaneItem.SETTINGS.particleEmpowermentRange);
+            return TargetData.ofMatterbane(false, 1f, player, MatterbaneItem.SETTINGS.particleEmpowermentRange);
+        }
+
+        if(player.isHolding(ItemRegistry.EARTHSHATTER.get())) {
+            return TargetData.ofPredicate(0xFF808080, true, 0.4f, player, 5, (entity -> entity instanceof OreChunkEntity chunk && chunk.canChoose(player)));
         }
 
         return TargetData.DEFAULT;

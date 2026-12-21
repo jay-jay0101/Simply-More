@@ -20,6 +20,7 @@ public class HudOverlayItemRegistry {
         OVERLAYS.put(ItemRegistry.REVVENGINE.get(), new CounterHudOverlay("item.simplymore.revvengine.overlay", 0xFF1D1D1D, 0xFFF7B25B, 0xFF6D6D6D));
         OVERLAYS.put(ItemRegistry.DEATHS_EYRIE.get(), new DeathsEyrieHud("item.simplymore.deaths_eyrie.overlay", 0xFF2E2E2E, 0xFFD4D4D4, 0xFFFFFFFF, 0xFF6E6E6E));
         OVERLAYS.put(ItemRegistry.PERFORISCUS.get(), new CounterBarHudOverlay("item.simplymore.perforiscus.overlay", 0xFF793d78, 0xFF90508F, 0xFFDB9EDA, 0xFF90508F));
+        OVERLAYS.put(ItemRegistry.EARTHSHATTER.get(), new EarthshatterHud("item.simplymore.earthshatter.overlay", 0xFF281B0D, 0xFF895129));
     }
 
     @Nullable

@@ -331,7 +331,7 @@ public class ItemRegistry {
 
     public static final RegistrySupplier<Item> EARTHSHATTER = ITEMS.register(
             "earthshatter",
-            () -> new EarthshatterItem(SimplyMoreToolMaterial.SIMPLY_MORE_UNIQUE,
+            () -> new EarthshatterItem(SimplyMoreToolMaterial.SIMPLY_MORE_PICKAXE_UNIQUE,
                     ATTRIBUTES_CONFIG.uniqueWeaponsDamage.earthshatter_damage_modifier,
                     ATTRIBUTES_CONFIG.uniqueWeaponsSwingSpeed.earthshatter_attack_speed
             )

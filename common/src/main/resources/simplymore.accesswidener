@@ -6,3 +6,4 @@ accessible field net/minecraft/client/model/ModelPart children Ljava/util/Map;
 accessible class net/minecraft/client/gui/hud/InGameHud$HeartType
 accessible method net/minecraft/client/texture/Sprite <init> (Lnet/minecraft/util/Identifier;Lnet/minecraft/client/texture/SpriteContents;IIII)V
 accessible field net/minecraft/entity/projectile/ProjectileEntity ownerUuid Ljava/util/UUID;
+accessible field net/minecraft/component/type/ItemEnchantmentsComponent enchantments Lit/unimi/dsi/fastutil/objects/Object2IntOpenHashMap;

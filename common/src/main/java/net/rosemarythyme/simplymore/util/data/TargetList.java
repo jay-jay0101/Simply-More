@@ -196,6 +196,10 @@ public record TargetList(Set<LivingEntity> targets) {
         return this.onEach((entity -> entity.damage(source, amount)));
     }
 
+    public TargetList heal(float amount) {
+        return this.onEach((entity -> entity.heal(amount)));
+    }
+
     public TargetList damageWithEnchants(float amount, LivingEntity attacker) {
         return this.onEach((entity -> AttackUtils.hitWithEnchants(attacker, entity, amount)));
     }

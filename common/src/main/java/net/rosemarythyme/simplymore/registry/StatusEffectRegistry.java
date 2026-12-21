@@ -136,25 +136,29 @@ public class StatusEffectRegistry {
             new StatusEffect(StatusEffectCategory.BENEFICIAL,0xFEF65B)
     );
 
+    public static final RegistrySupplier<StatusEffect> CRITICAL_BOOST = registerEffect(
+            "critical_boost",
+            new StatusEffect(StatusEffectCategory.BENEFICIAL,0xFFC700)
+    );
+
     public static final RegistrySupplier<StatusEffect> FRAGILE = registerEffect(
             "fragile",
             new StatusEffect(StatusEffectCategory.HARMFUL,0xB9A6BD)
     );
 
-    public static final RegistrySupplier<StatusEffect> ARMOUR_CRUNCH = registerEffect(
-            "armor_crunch",
-            new StatusEffect(StatusEffectCategory.HARMFUL,0x964B00)
-                    .addAttributeModifier(
-                            EntityAttributes.GENERIC_ARMOR,
-                            SimplyMore.identifier("armor_crunch"),
-                            -2,
-                            EntityAttributeModifier.Operation.ADD_VALUE
-                    )
-    );
-
     public static final RegistrySupplier<StatusEffect> DAZZLED = registerEffect(
             "dazzled",
             new StatusEffect(StatusEffectCategory.HARMFUL,0xEEDC82)
+    );
+
+    public static final RegistrySupplier<StatusEffect> ENCHANTMENT_BOOST = registerEffect(
+            "enchantment_boost",
+            new StatusEffect(StatusEffectCategory.BENEFICIAL,0x26619C)
+    );
+
+    public static final RegistrySupplier<StatusEffect> ENCHANTMENT_DEFICIT = registerEffect(
+            "enchantment_deficit",
+            new StatusEffect(StatusEffectCategory.HARMFUL,0x26619C)
     );
     
     public static void register() {

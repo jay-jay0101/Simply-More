@@ -19,15 +19,19 @@
     "ClientWorldRendererMixin"
   ],
   "mixins": [
+    "AnvilScreenHandlerMixin",
+    "ComponentHolderMixin",
     "ContainedRemnantItemMixin",
     "EntityMixin",
     "HelperMethodsMixin",
+    "ItemStackMixin",
     "LivingEntityMixin",
     "LootTableModifierMixin",
     "MobEntityMixin",
     "OracleIndexUtilsMixin",
     "PlayerEntityMixin",
     "SimplySwordsAPIMixin",
+    "SwordItemMixin",
     "WeaponImplicitRegistryMixin"
   ],
   "injectors": {

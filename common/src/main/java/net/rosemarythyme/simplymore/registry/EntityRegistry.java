@@ -85,6 +85,9 @@ public class EntityRegistry {
     public static final RegistrySupplier<EntityType<IcewallEntity>> ICEWALL =
             registerMarkerEntity("icewall", IcewallEntity::new, 2f, (42/16f) * 2);
 
+    public static final RegistrySupplier<EntityType<OreChunkEntity>> ORE_CHUNK =
+            registerMarkerEntity("ore_chunk", OreChunkEntity::new, 1.4f, (42/16f) * 1.4f);
+
     public static final RegistrySupplier<EntityType<LightbeamEntity>> LIGHTBEAM =
             registerMarkerEntity("lightbeam", LightbeamEntity::new, 1f, 60f);
 
@@ -103,8 +106,14 @@ public class EntityRegistry {
     public static final RegistrySupplier<EntityType<EruptionEntity>> ERUPTION =
             registerMarkerEntity("eruption", EruptionEntity::new);
 
+    public static final RegistrySupplier<EntityType<DiamondTrailEntity>> DIAMOND_TRAIL =
+            registerMarkerEntity("diamond_trail", DiamondTrailEntity::new);
+
     public static final RegistrySupplier<EntityType<SoulFragmentEntity>> SOUL_FRAGMENT =
             registerMarkerEntity("soul_fragment", SoulFragmentEntity::new, 0.25f, 0.25f);
+
+    public static final RegistrySupplier<EntityType<GemstoneEntity>> GEMSTONE =
+            registerMarkerEntity("gemstone", GemstoneEntity::new, 0.25f, 0.25f);
 
     public static final RegistrySupplier<EntityType<LightningPointEntity>> LIGHTNING_POINT =
             registerMarkerEntity("lightning_point", LightningPointEntity::new, 0.25f, 0.25f);

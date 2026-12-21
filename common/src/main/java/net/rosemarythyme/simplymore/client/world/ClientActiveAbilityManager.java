@@ -1,5 +1,7 @@
 package net.rosemarythyme.simplymore.client.world;
 
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.LivingEntity;
@@ -9,6 +11,7 @@ import net.rosemarythyme.simplymore.world.abilities.fire.FireTypeAbility;
 
 import java.util.*;
 
+@Environment(EnvType.CLIENT)
 public class ClientActiveAbilityManager extends ActiveAbilityManager {
     private static final int FIRE_BUFFER = 5;
     public static final ClientActiveAbilityManager CLIENT = new ClientActiveAbilityManager();

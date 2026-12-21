@@ -35,7 +35,7 @@ public abstract class SimplyMoreUniqueSwordItem extends UniqueSwordItem {
     protected static final UniqueEffectConfig UNIQUE_CONFIG = ConfigWrapper.UNIQUE;
 
     public SimplyMoreUniqueSwordItem(ToolMaterial toolMaterial, int attackDamage, float attackSpeed) {
-        super(toolMaterial, new Item.Settings().fireproof().rarity(Rarity.EPIC)
+        super(toolMaterial, new Settings().rarity(Rarity.EPIC)
                 .attributeModifiers(SwordItem.createAttributeModifiers(toolMaterial, attackDamage, attackSpeed)));
     }
 

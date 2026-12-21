@@ -6,6 +6,7 @@ import net.minecraft.item.ItemStack;
 import net.rosemarythyme.simplymore.client.hud.HudOverlay;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class HudUtils {
@@ -40,6 +41,19 @@ public class HudUtils {
 
             if(squaresCompleted-- > 0) {
                 context.fill(x - SQUARE_FILLED_SIZE, -SQUARE_FILLED_SIZE, x + SQUARE_FILLED_SIZE, SQUARE_FILLED_SIZE, filledColor);
+            }
+        }
+    }
+
+    public static void renderMulticolouredSquares(DrawContext context, int totalSquares, int borderColor, List<Integer> filledColors) {
+        int dx = (totalSquares - 1) * SQUARE_BORDER_SIZE;
+
+        for(int i = 0; i < totalSquares; i++) {
+            int x = i * 2 * SQUARE_BORDER_SIZE - dx;
+            context.drawBorder(x - SQUARE_BORDER_SIZE, -SQUARE_BORDER_SIZE, SQUARE_BORDER_SIZE * 2, SQUARE_BORDER_SIZE * 2, borderColor);
+
+            if(i < filledColors.size()) {
+                context.fill(x - SQUARE_FILLED_SIZE, -SQUARE_FILLED_SIZE, x + SQUARE_FILLED_SIZE, SQUARE_FILLED_SIZE, filledColors.get(i));
             }
         }
     }

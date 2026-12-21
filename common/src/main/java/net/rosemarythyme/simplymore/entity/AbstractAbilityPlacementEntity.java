@@ -108,8 +108,14 @@ public abstract class AbstractAbilityPlacementEntity extends LivingEntity implem
         return false;
     }
 
+    protected boolean canMove() {
+        return false;
+    }
+
     @Override
-    public void move(MovementType movementType, Vec3d movement) {}
+    public void move(MovementType movementType, Vec3d movement) {
+        if(canMove()) super.move(movementType, movement);
+    }
 
     @Override
     public Iterable<ItemStack> getArmorItems() {
@@ -201,7 +207,7 @@ public abstract class AbstractAbilityPlacementEntity extends LivingEntity implem
         Optional<UUID> uuid = getOwnerUUID();
 
         if(uuid.isEmpty()) return null;
-        Entity owner = getServerWorld().getEntity(uuid.get());
+        Entity owner = this.getServerWorld().getEntity(uuid.get());
         return owner instanceof LivingEntity livingOwner ? livingOwner : null;
     }
 

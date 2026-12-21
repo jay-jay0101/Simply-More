@@ -71,6 +71,8 @@ public class BladeOfTheGrotesqueItem extends SimplyMoreUniqueSwordItem implement
     }
 
     public static void causeStun(LivingEntity attacker) {
+        if(attacker.getWorld().isClient) return;
+
         AudioVisualUtils.playSound(attacker.getWorld(), attacker.getPos(), new Sound(SoundRegistry.DARK_SWORD_BREAKS.get()));
 
         AudioVisualUtils.particleAroundEntity(attacker, ParticleTypes.SOUL, 200, 2f, 0.1f);

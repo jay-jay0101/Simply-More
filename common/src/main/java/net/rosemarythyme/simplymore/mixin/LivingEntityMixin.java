@@ -78,7 +78,7 @@ public abstract class LivingEntityMixin {
 	@Inject(at = @At("HEAD"), method = "swimUpward", cancellable = true)
 	private void simplymore$preventSwim(TagKey<Fluid> fluid, CallbackInfo ci) {
 		LivingEntity entity = (LivingEntity) (Object) this;
-		if(EntityUtils.isStunned(entity, true)) {
+		if(EntityUtils.isStunned(entity)) {
 			ci.cancel();
 		}
 	}
@@ -87,7 +87,7 @@ public abstract class LivingEntityMixin {
 	private Vec3d simplymore$preventTravel(Vec3d value) {
 		LivingEntity entity = (LivingEntity) (Object) this;
 
-		if(EntityUtils.isStunned(entity, true)) {
+		if(EntityUtils.isStunned(entity)) {
 			return new Vec3d(0, value.getY() > 0 ? 0 : value.getY(), 0);
 		}
 
@@ -98,7 +98,7 @@ public abstract class LivingEntityMixin {
 	private void simplymore$preventJump(CallbackInfo ci) {
 		LivingEntity entity = (LivingEntity) (Object) this;
 
-		if(EntityUtils.isStunned(entity, true)) {
+		if(EntityUtils.isStunned(entity)) {
 			ci.cancel();
 		}
 	}
@@ -108,6 +108,6 @@ public abstract class LivingEntityMixin {
 	private boolean simplymore$preventClimb(boolean original) {
 		LivingEntity entity = (LivingEntity) (Object) this;
 
-		return original && !EntityUtils.isStunned(entity, true);
+		return original && !EntityUtils.isStunned(entity);
 	}
 }

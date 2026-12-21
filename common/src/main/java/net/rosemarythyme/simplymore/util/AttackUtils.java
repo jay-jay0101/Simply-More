@@ -8,6 +8,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
+import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3d;
 import net.sweenus.simplyswords.api.SpellScalingProfile;
 import net.sweenus.simplyswords.api.WeaponAbilityActivationSource;
@@ -92,10 +93,14 @@ public class AttackUtils {
     }
 
     public static void knockback(Vec3d attackerPos, LivingEntity target, double scale) {
+        knockback(attackerPos, target, scale, 0.2f);
+    }
+
+    public static void knockback(Vec3d attackerPos, LivingEntity target, double scale, float height) {
         Vec3d targetPos = target.getPos();
 
         Vec3d direction = MathUtils.normalisedDirectionBetween(attackerPos, targetPos, false);
-        target.setVelocity(direction.multiply(scale).add(0, 0.2, 0));
+        target.setVelocity(direction.multiply(scale).offset(Direction.UP, height));
         target.velocityModified = true;
     }
 }

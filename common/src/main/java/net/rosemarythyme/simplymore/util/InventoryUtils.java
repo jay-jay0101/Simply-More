@@ -39,6 +39,17 @@ public class InventoryUtils {
         return stacks;
     }
 
+    public static List<ItemStack> getEntireInventory(LivingEntity entity) {
+        if(entity instanceof PlayerEntity player) return getEntireInventory(player);
+
+        List<ItemStack> stacks = new ArrayList<>();
+        stacks.add(entity.getMainHandStack());
+        stacks.add(entity.getOffHandStack());
+        entity.getArmorItems().forEach(stacks::add);
+
+        return stacks;
+    }
+
     public static ItemStack getItemInEitherHand(Item item, LivingEntity entity) {
         ItemStack stack = entity.getStackInHand(Hand.MAIN_HAND);
         if(stack.getItem() == item) return stack;
