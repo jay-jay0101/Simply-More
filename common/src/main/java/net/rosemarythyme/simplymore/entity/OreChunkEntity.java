@@ -66,7 +66,7 @@ public class OreChunkEntity extends AbstractCollidableAbilityEntity {
     }
 
     public boolean canChoose(LivingEntity player) {
-        return this.age <= this.getLifespan() && !this.isChosen() && player.getUuid().equals(getOwnerUUID().orElse(null));
+        return this.isActive() && !this.isChosen() && player.getUuid().equals(getOwnerUUID().orElse(null));
     }
 
     public boolean isChosen() {

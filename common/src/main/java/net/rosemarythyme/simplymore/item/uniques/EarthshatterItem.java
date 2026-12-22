@@ -101,7 +101,7 @@ public class EarthshatterItem extends SimplyMoreUniqueSwordItem implements TwoHa
     @Override
     public boolean activate(WeaponAbilityContext context) {
         List<OreChunkEntity> chunks = SummonUtils.getOwnedAbilities(context.actor(), OreChunkEntity.class)
-                .stream().filter((chunk) -> chunk.canChoose(context.actor())).collect(Collectors.toList());
+                .stream().filter((chunk) -> chunk.getOwnerUUID().isPresent() && chunk.getOwnerUUID().get().equals(context.actor().getUuid())).collect(Collectors.toList());
 
         if(!chunks.isEmpty()) {
             return attemptChoose(context.actor(), chunks);
@@ -113,6 +113,7 @@ public class EarthshatterItem extends SimplyMoreUniqueSwordItem implements TwoHa
     private boolean attemptChoose(LivingEntity user, List<OreChunkEntity> chunks) {
         Optional<Entity> target = TargetUtils.findTarget(user, 5, (entity -> entity instanceof OreChunkEntity chunk && chunk.canChoose(user)));
         if(target.isEmpty() || !(target.get() instanceof OreChunkEntity chunk)) return false;
+        if(!chunk.canChoose(user)) return false;
 
         chunk.choose();
         chunks.remove(chunk);
