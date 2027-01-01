@@ -4,7 +4,6 @@ import net.minecraft.client.render.entity.EntityRendererFactory;
 import net.minecraft.util.Identifier;
 import net.rosemarythyme.simplymore.SimplyMore;
 import net.rosemarythyme.simplymore.client.models.SpiritualTormentorModel;
-import net.rosemarythyme.simplymore.config.ConfigWrapper;
 import net.rosemarythyme.simplymore.entity.SpiritualTormentorEntity;
 
 public class SpiritualTormentorRenderer extends AbstractSpiritualRenderer<SpiritualTormentorEntity, SpiritualTormentorModel> {

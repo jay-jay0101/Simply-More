@@ -19,7 +19,7 @@ public class VolcanicVentModel extends EntityModel<VolcanicVentEntity> {
 	public static TexturedModelData getTexturedModelData() {
 		ModelData modelData = new ModelData();
 		ModelPartData modelPartData = modelData.getRoot();
-		ModelPartData bb_main = modelPartData.addChild("bb_main", ModelPartBuilder.create().uv(0, 0).cuboid(-3.0F, -5.0F, -3.0F, 6.0F, 4.0F, 6.0F, new Dilation(0.0F))
+		modelPartData.addChild("bb_main", ModelPartBuilder.create().uv(0, 0).cuboid(-3.0F, -5.0F, -3.0F, 6.0F, 4.0F, 6.0F, new Dilation(0.0F))
 		.uv(28, 9).cuboid(-5.0F, -7.0F, -1.0F, 3.0F, 6.0F, 2.0F, new Dilation(0.0F))
 		.uv(10, 28).cuboid(2.0F, -7.0F, -1.0F, 3.0F, 6.0F, 2.0F, new Dilation(0.0F))
 		.uv(24, 0).cuboid(-1.0F, -7.0F, -5.0F, 2.0F, 6.0F, 3.0F, new Dilation(0.0F))

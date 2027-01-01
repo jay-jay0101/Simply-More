@@ -23,7 +23,7 @@ public class OreChunkModel extends EntityModel<OreChunkEntity> {
         ModelPartData modelPartData = modelData.getRoot();
         ModelPartData bone = modelPartData.addChild("main", ModelPartBuilder.create(), ModelTransform.pivot(-3.0F, 25.0F, 5.0F));
 
-        ModelPartData main = bone.addChild("ore", ModelPartBuilder.create().uv(44, 22).cuboid(-3.0F, -12.0F, -1.0F, 12.0F, 11.0F, 6.0F, new Dilation(0.0F))
+        bone.addChild("ore", ModelPartBuilder.create().uv(44, 22).cuboid(-3.0F, -12.0F, -1.0F, 12.0F, 11.0F, 6.0F, new Dilation(0.0F))
                 .uv(0, 0).cuboid(-2.0F, -32.0F, -11.0F, 10.0F, 31.0F, 12.0F, new Dilation(0.0F))
                 .uv(42, 43).cuboid(-5.0F, -19.0F, -14.0F, 9.0F, 18.0F, 10.0F, new Dilation(0.0F))
                 .uv(44, 0).cuboid(-1.0F, -12.0F, -15.0F, 11.0F, 11.0F, 11.0F, new Dilation(0.0F))
@@ -32,7 +32,7 @@ public class OreChunkModel extends EntityModel<OreChunkEntity> {
                 .uv(0, 76).cuboid(6.0F, -10.0F, -13.0F, 6.0F, 9.0F, 13.0F, new Dilation(0.0F))
                 .uv(80, 39).cuboid(-7.0F, -7.0F, -16.0F, 6.0F, 6.0F, 8.0F, new Dilation(0.0F)), ModelTransform.pivot(0.0F, 0.0F, 0.0F));
 
-        ModelPartData tip = bone.addChild("tip", ModelPartBuilder.create().uv(80, 22).cuboid(0.0F, -43.0F, -8.0F, 7.0F, 11.0F, 6.0F, new Dilation(0.0F)),
+        bone.addChild("tip", ModelPartBuilder.create().uv(80, 22).cuboid(0.0F, -43.0F, -8.0F, 7.0F, 11.0F, 6.0F, new Dilation(0.0F)),
                 ModelTransform.pivot(0.0F, 0.0F, 0.0F));
 
         return TexturedModelData.of(modelData, 128, 128);

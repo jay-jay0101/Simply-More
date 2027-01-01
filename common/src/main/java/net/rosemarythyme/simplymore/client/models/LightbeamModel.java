@@ -11,9 +11,9 @@ import net.rosemarythyme.simplymore.entity.LightbeamEntity;
 
 public class LightbeamModel extends EntityModel<LightbeamEntity> {
     public static final EntityModelLayer LAYER = new EntityModelLayer(SimplyMore.identifier("lightbeam"), "bone");
-
     private final ModelPart beam;
     private final ModelPart bb_main;
+
     public LightbeamModel(ModelPart root) {
         this.beam = root.getChild("beam");
         this.bb_main = root.getChild("bb_main");
@@ -21,9 +21,9 @@ public class LightbeamModel extends EntityModel<LightbeamEntity> {
     public static TexturedModelData getTexturedModelData() {
         ModelData modelData = new ModelData();
         ModelPartData modelPartData = modelData.getRoot();
-        ModelPartData beam = modelPartData.addChild("beam", ModelPartBuilder.create().uv(0, 24).cuboid(-7.0F, -34.0F, -7.0F, 14.0F, 34.0F, 14.0F, new Dilation(0.0F)), ModelTransform.pivot(0.0F, 24.0F, 0.0F));
+        modelPartData.addChild("beam", ModelPartBuilder.create().uv(0, 24).cuboid(-7.0F, -34.0F, -7.0F, 14.0F, 34.0F, 14.0F, new Dilation(0.0F)), ModelTransform.pivot(0.0F, 24.0F, 0.0F));
 
-        ModelPartData bb_main = modelPartData.addChild("bb_main", ModelPartBuilder.create().uv(0, 0).cuboid(-12.0F, -0.4F, -12.0F, 24.0F, 0.0F, 24.0F, new Dilation(0.0F)), ModelTransform.pivot(0.0F, 24.0F, 0.0F));
+        modelPartData.addChild("bb_main", ModelPartBuilder.create().uv(0, 0).cuboid(-12.0F, -0.4F, -12.0F, 24.0F, 0.0F, 24.0F, new Dilation(0.0F)), ModelTransform.pivot(0.0F, 24.0F, 0.0F));
         return TexturedModelData.of(modelData, 128, 128);
     }
 

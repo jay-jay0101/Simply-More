@@ -18,11 +18,12 @@ public class CannonballModel extends EntityModel<CannonballEntity> {
 	public static TexturedModelData getTexturedModelData() {
 		ModelData modelData = new ModelData();
 		ModelPartData modelPartData = modelData.getRoot();
-		ModelPartData bone = modelPartData.addChild("bone", ModelPartBuilder.create().uv(0, 34).cuboid(-4.0F, -5.0F, -4.0F, 8.0F, 10.0F, 8.0F, new Dilation(0.0F))
+		modelPartData.addChild("bone", ModelPartBuilder.create().uv(0, 34).cuboid(-4.0F, -5.0F, -4.0F, 8.0F, 10.0F, 8.0F, new Dilation(0.0F))
 				.uv(0, 18).cuboid(-5.0F, -4.0F, -4.0F, 10.0F, 8.0F, 8.0F, new Dilation(0.0F))
 				.uv(0, 0).cuboid(-4.0F, -4.0F, -5.0F, 8.0F, 8.0F, 10.0F, new Dilation(0.0F)), ModelTransform.pivot(0.0F, 16.0F, 0.0F));
 		return TexturedModelData.of(modelData, 64, 64);
 	}
+
 	@Override
 	public void setAngles(CannonballEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
 	}

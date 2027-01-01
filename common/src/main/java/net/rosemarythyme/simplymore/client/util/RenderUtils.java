@@ -268,6 +268,7 @@ public class RenderUtils {
         return Optional.empty();
     }
 
+    @SuppressWarnings("SameParameterValue")
     private static Optional<Pair<SpriteIdentifier, SpriteIdentifier>> fireOf(String name) {
         return Optional.of(new Pair<>(
                 new SpriteIdentifier(PlayerScreenHandler.BLOCK_ATLAS_TEXTURE, SimplyMore.identifier("block/fire/" + name + "_0")),

@@ -9,10 +9,6 @@ import net.minecraft.text.Text;
 import net.rosemarythyme.simplymore.screen.ReformingScreenHandler;
 
 public class ReformingScreen extends HandledScreen<ReformingScreenHandler> {
-    private ButtonWidget nextButton;
-    private ButtonWidget prevButton;
-    private ButtonWidget acceptButton;
-
     private static final int ARROW_SIZE = 20;
     private static final int BUTTON_WIDTH = 80;
     private static final int SPACING = 4;
@@ -49,22 +45,24 @@ public class ReformingScreen extends HandledScreen<ReformingScreenHandler> {
         int halfButton = BUTTON_WIDTH / 2;
         int buttonLine = this.y + this.backgroundHeight / 2 + (SPRITE_SIZE / 2) + 20;
 
-        prevButton = ButtonWidget.builder(
-                Text.literal("←"),
-                handler::prev
-        ).dimensions(centerX - halfButton - SPACING - ARROW_SIZE, buttonLine, ARROW_SIZE, ARROW_SIZE)
-        .build();
+        ButtonWidget prevButton = ButtonWidget.builder(
+                        Text.literal("←"),
+                        handler::prev
+                ).narrationSupplier(text -> Text.translatable("screen.simplymore.reforming_remnant.back.narration"))
+                .dimensions(centerX - halfButton - SPACING - ARROW_SIZE, buttonLine, ARROW_SIZE, ARROW_SIZE)
+                .build();
 
-        acceptButton = ButtonWidget.builder(
-                Text.translatable("screen.simplymore.reforming_remnant.accept"),
-                this::accept
-        ).dimensions(centerX - halfButton, buttonLine, BUTTON_WIDTH, ARROW_SIZE)
-        .build();
+        ButtonWidget acceptButton = ButtonWidget.builder(
+                        Text.translatable("screen.simplymore.reforming_remnant.accept"),
+                        this::accept
+                ).dimensions(centerX - halfButton, buttonLine, BUTTON_WIDTH, ARROW_SIZE)
+                .build();
 
-        nextButton = ButtonWidget.builder(
+        ButtonWidget nextButton = ButtonWidget.builder(
                         Text.literal("→"),
                         handler::next
-                ).dimensions(centerX + halfButton + SPACING, buttonLine, ARROW_SIZE, ARROW_SIZE)
+                ).narrationSupplier(text -> Text.translatable("screen.simplymore.reforming_remnant.next.narration"))
+                .dimensions(centerX + halfButton + SPACING, buttonLine, ARROW_SIZE, ARROW_SIZE)
                 .build();
 
         this.addDrawableChild(nextButton);

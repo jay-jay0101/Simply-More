@@ -21,7 +21,7 @@ public class AntimatterParticleModel extends EntityModel<AntimatterParticleEntit
 		ModelPartData modelPartData = modelData.getRoot();
 		ModelPartData root = modelPartData.addChild("root", ModelPartBuilder.create().uv(0, 28).cuboid(-1.0F, -2.0F, -1.0F, 2.0F, 2.0F, 2.0F, new Dilation(0.0F)), ModelTransform.pivot(0.0F, 24.0F, 0.0F));
 
-		ModelPartData aura = root.addChild("aura", ModelPartBuilder.create().uv(0, 0).cuboid(-7.0F, -8.0F, -7.0F, 14.0F, 14.0F, 14.0F, new Dilation(0.0F)), ModelTransform.pivot(0.0F, 0.0F, 0.0F));
+		root.addChild("aura", ModelPartBuilder.create().uv(0, 0).cuboid(-7.0F, -8.0F, -7.0F, 14.0F, 14.0F, 14.0F, new Dilation(0.0F)), ModelTransform.pivot(0.0F, 0.0F, 0.0F));
 		return TexturedModelData.of(modelData, 64, 64);
 	}
 

@@ -10,15 +10,16 @@ import net.rosemarythyme.simplymore.entity.IcewallEntity;
 
 public class IcewallModel extends EntityModel<IcewallEntity> {
 	public static final EntityModelLayer LAYER = new EntityModelLayer(SimplyMore.identifier("icewall"), "bone");
-
 	private final ModelPart bb_main;
+
 	public IcewallModel(ModelPart root) {
 		this.bb_main = root.getChild("bb_main");
 	}
+
 	public static TexturedModelData getTexturedModelData() {
 		ModelData modelData = new ModelData();
 		ModelPartData modelPartData = modelData.getRoot();
-		ModelPartData bb_main = modelPartData.addChild("bb_main", ModelPartBuilder.create().uv(0, 0).cuboid(-5.0F, -31.0F, -6.0F, 10.0F, 31.0F, 12.0F, new Dilation(0.0F))
+		modelPartData.addChild("bb_main", ModelPartBuilder.create().uv(0, 0).cuboid(-5.0F, -31.0F, -6.0F, 10.0F, 31.0F, 12.0F, new Dilation(0.0F))
 		.uv(42, 43).cuboid(-8.0F, -18.0F, -9.0F, 9.0F, 18.0F, 10.0F, new Dilation(0.0F))
 		.uv(44, 0).cuboid(-4.0F, -11.0F, -10.0F, 11.0F, 11.0F, 11.0F, new Dilation(0.0F))
 		.uv(0, 43).cuboid(-2.0F, -22.0F, -3.0F, 10.0F, 22.0F, 11.0F, new Dilation(0.0F))

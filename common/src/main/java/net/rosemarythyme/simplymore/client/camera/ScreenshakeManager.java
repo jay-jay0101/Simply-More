@@ -4,6 +4,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.util.math.Vector2f;
+import net.minecraft.client.world.ClientWorld;
 import net.rosemarythyme.simplymore.config.ClientConfig;
 import net.rosemarythyme.simplymore.config.ConfigWrapper;
 import net.rosemarythyme.simplymore.util.MathUtils;
@@ -65,6 +66,9 @@ public class ScreenshakeManager {
     }
 
     public static Vector2f calculateRotation() {
+        ClientWorld world = MinecraftClient.getInstance().world;
+        if(world == null) return new Vector2f(0, 0);
+
         Optional<Screenshake> mostIntenseShake = shakeInstances.stream().max(Comparator.comparingDouble(Screenshake::getLerpedIntensity));
         if(mostIntenseShake.isEmpty()) return new Vector2f(0, 0);
 
