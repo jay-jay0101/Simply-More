@@ -31,12 +31,4 @@ public record CounterComponent(int min, int max, int value) {
     public CounterComponent set(int newValue) {
         return new CounterComponent(min, max, Math.max(Math.min(max, newValue), min));
     }
-
-    public CounterComponent setMin() {
-        return new CounterComponent(min, max, min);
-    }
-
-    public CounterComponent setMax() {
-        return new CounterComponent(min, max, max);
-    }
 }

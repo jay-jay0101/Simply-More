@@ -13,6 +13,7 @@ import java.lang.reflect.Constructor;
 import java.util.ArrayList;
 import java.util.List;
 
+@SuppressWarnings("UnusedReturnValue")
 public class SummonUtils {
     public static <T extends AbstractAbilityPlacementEntity> List<T> getOwnedAbilities(LivingEntity owner, Class<T> clazz) {
         return owner.getWorld().getNonSpectatingEntities(clazz, MathUtils.createCubeBox(owner.getPos(), 120))

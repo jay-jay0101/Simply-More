@@ -12,7 +12,6 @@ import net.sweenus.simplyswords.item.SimplySwordsSwordItem;
 import java.util.List;
 
 public class SimplyMoreSwordItem extends SimplySwordsSwordItem {
-
     public SimplyMoreSwordItem(ToolMaterial toolMaterial, int attackDamage, float attackSpeed, Settings settings) {
         super(toolMaterial, settings.attributeModifiers(SwordItem.createAttributeModifiers(toolMaterial, attackDamage, attackSpeed)));
     }

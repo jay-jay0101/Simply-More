@@ -41,6 +41,7 @@ import net.sweenus.simplyswords.world.WeaponAbilityCooldownManager;
 
 import java.util.stream.StreamSupport;
 
+@SuppressWarnings({"unused", "BooleanMethodIsAlwaysInverted"})
 public class EntityUtils {
     public static boolean isPetOrMount(LivingEntity entity, LivingEntity other) {
         return entity == other.getVehicle() ||

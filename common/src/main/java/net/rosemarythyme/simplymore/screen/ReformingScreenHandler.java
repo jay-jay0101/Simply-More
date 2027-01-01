@@ -18,7 +18,7 @@ import java.util.List;
 
 public class ReformingScreenHandler extends ScreenHandler {
     public final Identifier block;
-    public final List<Identifier> choises;
+    public final List<Identifier> choices;
     public final boolean isMainHand;
     public int index = 0;
 
@@ -29,7 +29,7 @@ public class ReformingScreenHandler extends ScreenHandler {
     public ReformingScreenHandler(int syncId, Identifier block, boolean isMainHand) {
         super(ScreenHandlerRegistry.REFORM.get(), syncId);
         this.block = block;
-        this.choises = ReformingRemnantItem.getUniques(block);
+        this.choices = ReformingRemnantItem.getUniques(block);
         this.isMainHand = isMainHand;
     }
 
@@ -44,27 +44,27 @@ public class ReformingScreenHandler extends ScreenHandler {
     }
 
     public void next(ButtonWidget ignored) {
-        if(choises.isEmpty()) return;
-        index = Math.abs(++index) % choises.size();
+        if(choices.isEmpty()) return;
+        index = Math.abs(++index) % choices.size();
     }
 
     public void prev(ButtonWidget ignored) {
-        if(choises.isEmpty()) return;
-        index = Math.abs(--index) % choises.size();
+        if(choices.isEmpty()) return;
+        index = Math.abs(--index) % choices.size();
     }
 
     public void accept() {
-        if(choises.isEmpty()) return;
+        if(choices.isEmpty()) return;
 
-        Identifier item = choises.get(index);
+        Identifier item = choices.get(index);
         NetworkManager.sendToServer(new C2STransformRemnantPacket(item, isMainHand));
     }
 
     public ItemStack getStack() {
         if(this.index < 0) return ItemStack.EMPTY;
-        if(this.index >= choises.size()) return ItemStack.EMPTY;
+        if(this.index >= choices.size()) return ItemStack.EMPTY;
 
-        Item item = Registries.ITEM.get(choises.get(index));
+        Item item = Registries.ITEM.get(choices.get(index));
         return new ItemStack(item);
     }
 }

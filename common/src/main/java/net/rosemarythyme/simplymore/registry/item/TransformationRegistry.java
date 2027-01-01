@@ -1,9 +1,16 @@
 package net.rosemarythyme.simplymore.registry.item;
 
+import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
+import net.minecraft.util.Identifier;
 import net.sweenus.simplyswords.api.SimplySwordsAPI;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 public class TransformationRegistry {
+    public static final Map<Block, List<Identifier>> TRANSFORMATIONS = new HashMap<>();
 
     public static void register() {
         SimplySwordsAPI.registerTransformation(Blocks.SLIME_BLOCK, ItemRegistry.GREAT_SLITHER.getId());

@@ -70,34 +70,9 @@ public class StatusEffectRegistry {
                     )
     );
 
-    public static final RegistrySupplier<StatusEffect> HEX = registerEffect(
-            "hex",
-            new HexEffect(StatusEffectCategory.HARMFUL,0xA020F0)
-    );
-
-    public static final RegistrySupplier<StatusEffect> STARLIGHT = registerEffect(
-            "starlight",
-            new StarlightEffect(StatusEffectCategory.BENEFICIAL,0xADD8E6)
-    );
-
-    public static final RegistrySupplier<StatusEffect> SOUL_HEALTH = registerEffect(
-            "soul_health",
-            new StatusEffect(StatusEffectCategory.BENEFICIAL,0x780606).addAttributeModifier(
-                    EntityAttributes.GENERIC_MAX_HEALTH,
-                    SimplyMore.identifier("soul_health"),
-                    2,
-                    EntityAttributeModifier.Operation.ADD_VALUE
-            )
-    );
-
     public static final RegistrySupplier<StatusEffect> LIGHTWEIGHT = registerEffect(
             "lightweight",
             new FallDamageImmunityEffect(StatusEffectCategory.BENEFICIAL, 0xBFBFBF)
-    );
-
-    public static final RegistrySupplier<StatusEffect> VENOM = registerEffect(
-            "venom",
-            new VenomPoisonEffect(StatusEffectCategory.HARMFUL,0x702963)
     );
 
     public static final RegistrySupplier<StatusEffect> CHILL = registerEffect(

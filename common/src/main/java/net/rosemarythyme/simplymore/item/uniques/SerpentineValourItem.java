@@ -1,18 +1,12 @@
 package net.rosemarythyme.simplymore.item.uniques;
 
-import me.fzzyhmstrs.fzzy_config.validation.number.ValidatedFloat;
-import me.fzzyhmstrs.fzzy_config.validation.number.ValidatedInt;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ToolMaterial;
 import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.particle.ParticleTypes;
-import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Style;
 import net.minecraft.text.Text;
 import net.rosemarythyme.simplymore.item.SimplyMoreUniqueSwordItem;
-import net.rosemarythyme.simplymore.registry.StatusEffectRegistry;
 import net.rosemarythyme.simplymore.registry.item.ItemRegistry;
 import net.rosemarythyme.simplymore.util.data.FootfallParticles;
 import net.sweenus.simplyswords.config.settings.ItemStackTooltipAppender;
@@ -24,59 +18,9 @@ import java.util.List;
 
 
 public class SerpentineValourItem extends SimplyMoreUniqueSwordItem implements TwoHandedWeapon {
-    int skillCooldown = UNIQUE_CONFIG.serpentine_valour.cooldown;
-
     public SerpentineValourItem(ToolMaterial toolMaterial, int attackDamage, float attackSpeed) {
         super(toolMaterial, attackDamage, attackSpeed);
     }
-
-
-    @Override
-    public void onHit(ItemStack stack, LivingEntity target, LivingEntity attacker, ServerWorld world, int consecutiveHits, boolean isFirstInTick) {
-        if (attacker.getWorld().isClient()) return;
-
-        if (target.hasStatusEffect(StatusEffects.POISON) || target.hasStatusEffect(StatusEffectRegistry.getReference(StatusEffectRegistry.VENOM))) {
-            target.timeUntilRegen = 0;
-            target.damage(target.getDamageSources().generic(), UNIQUE_CONFIG.serpentine_valour.damageBonus);
-        }
-    }
-
-//    @Override
-//    public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
-//        if (!user.getWorld().isClient()) {
-//            Box entitySearchBox = MathUtils.createCubeBox(user.getPos(), 5);
-//
-//            boolean hasEnemies = !AttackUtils.cuboidAttack(user, entitySearchBox).isEmpty();
-//
-//            int poisonBoltAreaEffectCloudEntityBehavior = hasEnemies ? -2 : 0;
-//
-//            for (int j = 0; j < 4; j++) {
-//
-//                int offsetX = j % 2 == 0
-//                        ? (j / 2 == 0 ? -1 : 1)
-//                        : 0;
-//
-//                int offsetZ = j % 2 == 1
-//                        ? (j / 2 == 0 ? -1 : 1)
-//                        : 0;
-//
-//                PoisonBoltAreaEffectCloudEntity entity = new PoisonBoltAreaEffectCloudEntity(
-//                        user.getWorld(),
-//                        user.getX() + offsetX,  // Add the x-offset to the user's x-coordinate
-//                        user.getY() + 2,           // Keep the y-coordinate constant (2 blocks above the user)
-//                        user.getZ() + offsetZ,     // Add the z-offset to the user's z-coordinate
-//                        user,
-//                        poisonBoltAreaEffectCloudEntityBehavior
-//                );
-//
-//                // Spawn the entity in the world
-//                world.spawnEntity(entity);
-//            }
-//            user.getWorld().playSound(null, user.getBlockPos(), SoundRegistry.MAGIC_SHAMANIC_VOICE_15.get(), SoundCategory.PLAYERS, 0.4f, 1);
-//        }
-//        user.getItemCooldownManager().set(this, skillCooldown);
-//        return super.use(world, user, hand);
-//    }
 
     @Override
     public FootfallParticles getFootfalls() {
@@ -103,16 +47,5 @@ public class SerpentineValourItem extends SimplyMoreUniqueSwordItem implements T
         public EffectSettings() {
             super(new ItemStackTooltipAppender(ItemRegistry.SERPENTINE_VALOUR));
         }
-
-        @ValidatedInt.Restrict(min = 0)
-        public int cooldown = 700;
-        @ValidatedInt.Restrict(min = 0)
-        public int lifespan = 10;
-        @ValidatedFloat.Restrict(min = 0f)
-        public float damage = 2f;
-        @ValidatedInt.Restrict(min = 0)
-        public int venomTime = 160;
-        @ValidatedFloat.Restrict(min = 0f)
-        public float damageBonus = 4f;
     }
 }

@@ -8,6 +8,7 @@ import net.rosemarythyme.simplymore.item.components.CounterComponent;
 import net.rosemarythyme.simplymore.registry.item.ItemComponentRegistry;
 import net.sweenus.simplyswords.api.AwakeningApi;
 
+@SuppressWarnings({"unused", "UnusedReturnValue"})
 public class ItemStackUtils {
 
     public static CounterComponent getCounterComponent(ItemStack stack) {

@@ -11,6 +11,7 @@ public class RecipeTypeRegistry {
     public static final DeferredRegister<RecipeSerializer<?>> RECIPES =
             DeferredRegister.create(SimplyMore.ID, RegistryKeys.RECIPE_SERIALIZER);
 
+    @SuppressWarnings("unused")
     public static final RegistrySupplier<MatterbaneClearRecipe.Serializer> CLEAN_MATTERBANE =
             RECIPES.register(
                     "matterbane_clean",

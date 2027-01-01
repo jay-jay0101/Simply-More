@@ -94,7 +94,7 @@ public class RuyiJinguBangItem extends SimplyMoreUniqueSwordItem implements Uniq
 
         float range = MathUtils.clampedLerp(size, 0f, 1f, 5f, (float) SETTINGS.maxSlamRange);
         float width = MathUtils.clampedLerp(size, 0f, 1f, 0.25f, (float) SETTINGS.maxSlamWidth);
-        float damage = MathUtils.clampedLerp(size, 0f, 1f, 5f, (float) SETTINGS.maxSlamDamage);
+        float damage = MathUtils.clampedLerp(size, 0f, 1f, 5f, SETTINGS.maxSlamDamage);
         int sunderedArmor = Math.round(size * SETTINGS.maxSlamSunderedArmor);
 
         TargetUtils.lineSelect(user, user.getEyePos(), user.getYaw(), user.getPitch(), range, width, TargetUtils.TargetType.ENEMIES)

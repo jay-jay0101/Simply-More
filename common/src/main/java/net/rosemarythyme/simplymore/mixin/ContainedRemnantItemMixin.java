@@ -12,8 +12,8 @@ import net.minecraft.util.Identifier;
 import net.rosemarythyme.simplymore.item.components.ReformTypeComponent;
 import net.rosemarythyme.simplymore.registry.item.ItemComponentRegistry;
 import net.rosemarythyme.simplymore.registry.item.ItemRegistry;
+import net.rosemarythyme.simplymore.registry.item.TransformationRegistry;
 import net.rosemarythyme.simplymore.util.AudioVisualUtils;
-import net.rosemarythyme.simplymore.util.DataUtils;
 import net.rosemarythyme.simplymore.util.data.Sound;
 import net.sweenus.simplyswords.item.ContainedRemnantItem;
 import net.sweenus.simplyswords.registry.SoundRegistry;
@@ -30,10 +30,10 @@ import java.util.Collections;
 public class ContainedRemnantItemMixin {
     @Inject(method = "addTransformation", at = @At("HEAD"))
     private static void simplymore$addTransformation(Block block, Identifier identifier, CallbackInfo ci) {
-        if(DataUtils.TRANSFORMATIONS.containsKey(block)) {
-            DataUtils.TRANSFORMATIONS.get(block).add(identifier);
+        if(TransformationRegistry.TRANSFORMATIONS.containsKey(block)) {
+            TransformationRegistry.TRANSFORMATIONS.get(block).add(identifier);
         } else {
-            DataUtils.TRANSFORMATIONS.put(block, new ArrayList<>(Collections.singleton(identifier)));
+            TransformationRegistry.TRANSFORMATIONS.put(block, new ArrayList<>(Collections.singleton(identifier)));
         }
     }
 
@@ -42,8 +42,8 @@ public class ContainedRemnantItemMixin {
         if(!(context.getPlayer() instanceof PlayerEntity player)) return;
 
         Block block = context.getWorld().getBlockState(context.getBlockPos()).getBlock();
-        if(!DataUtils.TRANSFORMATIONS.containsKey(block)) return;
-        if(DataUtils.TRANSFORMATIONS.get(block).size() <= 1) return;
+        if(!TransformationRegistry.TRANSFORMATIONS.containsKey(block)) return;
+        if(TransformationRegistry.TRANSFORMATIONS.get(block).size() <= 1) return;
 
         ItemStack newItem = new ItemStack(ItemRegistry.REFORMING_REMNANT);
         newItem.set(ItemComponentRegistry.REFORM.get(), new ReformTypeComponent(Registries.BLOCK.getId(block)));

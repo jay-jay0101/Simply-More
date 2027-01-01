@@ -11,6 +11,7 @@ import net.sweenus.simplyswords.item.interfaces.TwoHandedWeapon;
 import java.util.ArrayList;
 import java.util.List;
 
+@SuppressWarnings("BooleanMethodIsAlwaysInverted")
 public class InventoryUtils {
     public static void replaceStackInInventory(LivingEntity entity, ItemStack oldStack, ItemStack newStack) {
         if(entity instanceof PlayerEntity player) {

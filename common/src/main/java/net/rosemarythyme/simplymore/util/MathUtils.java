@@ -13,6 +13,7 @@ import java.text.DecimalFormat;
 import java.util.HashSet;
 import java.util.Set;
 
+@SuppressWarnings("unused")
 public class MathUtils {
     public static boolean chance(LivingEntity player, float chance) {
         return player.getRandom().nextFloat() <= chance;

@@ -11,7 +11,7 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
 import net.rosemarythyme.simplymore.SimplyMore;
 import net.rosemarythyme.simplymore.entity.*;
-import net.rosemarythyme.simplymore.entity.legacy.*;
+import net.rosemarythyme.simplymore.entity.legacy.GhostFallingBlockEntity;
 import net.rosemarythyme.simplymore.entity.projectiles.*;
 
 import java.util.ArrayList;
@@ -71,12 +71,6 @@ public class EntityRegistry {
             EntityType.Builder.<GhostFallingBlockEntity>create(GhostFallingBlockEntity::new, SpawnGroup.MISC)
                     .dimensions(1f, 1f),
             "ghost_falling_block"
-    );
-
-    public static final RegistrySupplier<EntityType<GreatSlitherFangEntity>> GREAT_SLITHER_FANG = registerType(
-            EntityType.Builder.<GreatSlitherFangEntity>create(GreatSlitherFangEntity::new, SpawnGroup.MISC)
-                    .dimensions(1f, 1f),
-            "great_slither_fang"
     );
 
     public static final RegistrySupplier<EntityType<VolcanicVentEntity>> VOLCANIC_VENT =
@@ -200,9 +194,6 @@ public class EntityRegistry {
                     .disableSummon(),
             "falling_dripstone_spike"
     );
-
-    public static final RegistrySupplier<EntityType<RiftEntity>> RIFT =
-            registerMarkerEntity("rift", RiftEntity::new);
 
     public static final RegistrySupplier<EntityType<FlowerFieldEntity>> FLOWER_FIELD =
             registerMarkerEntity("flower_field", FlowerFieldEntity::new, 1f, 0.25f);

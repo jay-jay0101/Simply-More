@@ -14,8 +14,8 @@ import net.minecraft.util.*;
 import net.minecraft.world.World;
 import net.rosemarythyme.simplymore.item.components.ReformTypeComponent;
 import net.rosemarythyme.simplymore.registry.item.ItemComponentRegistry;
+import net.rosemarythyme.simplymore.registry.item.TransformationRegistry;
 import net.rosemarythyme.simplymore.screen.ReformingScreenHandler;
-import net.rosemarythyme.simplymore.util.DataUtils;
 import net.sweenus.simplyswords.util.Styles;
 
 import java.util.List;
@@ -32,7 +32,7 @@ public class ReformingRemnantItem extends Item {
 
     public static List<Identifier> getUniques(Identifier blockId) {
         Block block = Registries.BLOCK.get(blockId);
-        List<Identifier> blocks = DataUtils.TRANSFORMATIONS.get(block);
+        List<Identifier> blocks = TransformationRegistry.TRANSFORMATIONS.get(block);
         if(blocks == null) return List.of();
 
         return blocks;

@@ -79,6 +79,7 @@ public abstract class BiActiveUniqueSwordItem extends SimplyMoreUniqueSwordItem 
         return true;
     }
 
+    @SuppressWarnings("unused")
     public boolean onUnheld(ItemStack stack, ServerWorld world, LivingEntity user) {
         return true;
     }
